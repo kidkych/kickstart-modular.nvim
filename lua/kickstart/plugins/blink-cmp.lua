@@ -21,8 +21,7 @@ require('copilot').setup {
 }
 
 -- [[ Autocomplete Engine ]]
-vim.pack.add { { src = gh 'giuztaposition/blink-cmp-copilot' } }
-require('blink-cmp-copilot').setup {}
+vim.pack.add { { src = gh 'giuxtaposition/blink-cmp-copilot' } }
 
 vim.pack.add { { src = gh 'saghen/blink.cmp', version = vim.version.range '1.*' } }
 require('blink.cmp').setup {
@@ -59,7 +58,7 @@ require('blink.cmp').setup {
     -- Adjusts spacing to ensure icons are aligned
     nerd_font_variant = 'mono',
     kind_icons = {
-      Copilot = ',
+      Copilot = '',
       Text = '󰉿',
       Method = '󰊕',
       Function = '󰊕',

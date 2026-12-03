@@ -31,7 +31,17 @@ vim.o.showmode = false
 --  Schedule the setting after `UiEnter` because it can increase startup-time.
 --  Remove this option if you want your OS clipboard to remain independent.
 --  See `:help 'clipboard'`
-vim.schedule(function() vim.o.clipboard = 'unnamedplus' end)
+vim.schedule(function()
+  vim.o.clipboard = 'unnamedplus'
+  if vim.env.SSH_TTY or vim.env.SSH_CONNECTION then
+    local function paste() return { vim.fn.split(vim.fn.getreg '', '\n'), vim.fn.getregtype '' } end
+    vim.g.clipboard = {
+      name = 'OSC 52',
+      copy = { ['+'] = require('vim.ui.clipboard.osc52').copy '+', ['*'] = require('vim.ui.clipboard.osc52').copy '*' },
+      paste = { ['+'] = paste, ['*'] = paste },
+    }
+  end
+end)
 
 -- Enable break indent
 vim.o.breakindent = true

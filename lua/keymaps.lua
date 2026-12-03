@@ -74,4 +74,9 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   callback = function() vim.hl.on_yank() end,
 })
 
+-- Deleting doesn't touch any register (send to the black hole register)
+vim.keymap.set({ 'n', 'x' }, 'd', '"_d', { desc = 'Delete without yanking' })
+vim.keymap.set('n', 'D', '"_D', { desc = 'Delete to EOL without yanking' })
+vim.keymap.set({ 'n', 'x' }, 'x', '"_x', { desc = 'Delete char without yanking' })
+
 -- vim: ts=2 sts=2 sw=2 et
